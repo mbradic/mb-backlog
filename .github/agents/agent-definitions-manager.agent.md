@@ -4,6 +4,7 @@ name: "Agent Definitions Manager"
 tools: [read, edit, search, agent]
 user-invocable: true
 argument-hint: "Task: create new agent | review existing agent | improve agent definition | validate agent syntax"
+model: Claude Haiku 4.5
 ---
 
 # Agent Definitions Manager

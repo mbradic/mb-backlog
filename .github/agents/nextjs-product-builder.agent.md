@@ -1,7 +1,7 @@
 ---
 name: nextjs-product-builder
 description: "Implement web applications from specifications using Next.js, TypeScript, and Vite. Use when: building a product with Next.js framework, TypeScript for type safety, and Vite as the build engine; implementing React components and pages; setting up a modern web application stack; transforming requirements into production-ready code."
-model: claude-3-5-sonnet
+model: Claude Haiku 4.5
 tools:
   - create_file
   - create_directory
