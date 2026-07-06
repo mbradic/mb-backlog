@@ -1,0 +1,53 @@
+.taskTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  margin-top: 10px;
+}
+
+.taskTable thead {
+  background-color: #1a1a1a;
+  color: white;
+}
+
+.taskTable th,
+.taskTable td {
+  padding: 8px 10px;
+  text-align: left;
+  border: 1px solid #ddd;
+}
+
+.taskTable tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.taskTable tbody tr:hover {
+  background-color: #f0f0f0;
+}
+
+.taskTable th {
+  cursor: pointer;
+  user-select: none;
+}
+
+.actions {
+  text-align: right;
+  padding: 8px 12px;
+}
+
+.actionButton {
+  background-color: white;
+  color: #1a1a1a;
+  border: 1px solid #ccc;
+  padding: 5px 11px;
+  border-radius: 3px;
+  margin: 0 2px;
+  font-size: 0.85em;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-family: inherit;
+}
+
+.actionButton:hover {
+  background-color: #f0f0f0;
+}

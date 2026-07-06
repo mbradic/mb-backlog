@@ -1,0 +1,109 @@
+.filterPanel {
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 3px;
+}
+
+.filterHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  margin-top: -15px;
+  margin-left: -15px;
+  margin-right: -15px;
+  padding: 8px 15px;
+  background-color: #eee;
+  border-bottom: 1px solid #ddd;
+  border-radius: 3px 3px 0 0;
+}
+
+.filterHeader h3 {
+  margin: 0;
+  color: #1a1a1a;
+  font-size: 0.95em;
+}
+
+.clearAllBtn {
+  font-size: 0.75em;
+  color: white;
+  background-color: #1a1a1a;
+  padding: 5px 11px;
+  border-radius: 3px;
+  white-space: nowrap;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.2s;
+}
+
+.clearAllBtn:hover {
+  background-color: #333;
+}
+
+.filterItem {
+  background-color: white;
+  border: 1px solid #ddd;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 3px;
+}
+
+.filterItem strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.filterItem input,
+.filterItem select {
+  width: 100%;
+  padding: 6px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 0.95em;
+}
+
+.buttonGroup {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.applyBtn {
+  display: inline-block;
+  background-color: #1a1a1a;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 3px;
+  margin: 5px 2px;
+  font-size: 0.85em;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-family: inherit;
+}
+
+.applyBtn:hover {
+  background-color: #333;
+}
+
+.cancelBtn {
+  display: inline-block;
+  background-color: white;
+  color: #1a1a1a;
+  border: 1px solid #ccc;
+  padding: 5px 11px;
+  border-radius: 3px;
+  margin: 5px 2px;
+  font-size: 0.85em;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-family: inherit;
+}
+
+.cancelBtn:hover {
+  background-color: #f0f0f0;
+}

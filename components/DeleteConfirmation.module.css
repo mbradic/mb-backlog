@@ -1,0 +1,96 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  max-width: 400px;
+  width: 90%;
+}
+
+.modal h3 {
+  margin-top: 0;
+  color: #c00;
+  font-size: 1.2em;
+}
+
+.modal p {
+  margin: 20px 0;
+}
+
+.taskInfo {
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  padding: 12px;
+  border-radius: 3px;
+  margin: 15px 0;
+  font-size: 0.95em;
+}
+
+.taskInfo div {
+  margin-bottom: 8px;
+}
+
+.taskInfo div:last-child {
+  margin-bottom: 0;
+}
+
+.taskInfo strong {
+  margin-right: 8px;
+}
+
+.warning {
+  color: #999;
+  font-size: 12px;
+  margin: 20px 0 !important;
+}
+
+.buttonGroup {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.confirmBtn {
+  padding: 10px 20px;
+  margin-right: 10px;
+  background-color: #c00;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.95em;
+  font-family: inherit;
+  transition: background-color 0.2s;
+}
+
+.confirmBtn:hover {
+  background-color: #a00;
+}
+
+.cancelBtn {
+  padding: 10px 20px;
+  background-color: #999;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.95em;
+  font-family: inherit;
+  transition: background-color 0.2s;
+}
+
+.cancelBtn:hover {
+  background-color: #777;
+}

@@ -1,0 +1,100 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  background-color: #2c2c2c;
+  color: white;
+  padding: 12px 20px;
+  border-bottom: 3px solid #1a1a1a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: -20px -20px 20px -20px;
+  min-height: 50px;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.2em;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+  font-size: 0.95em;
+}
+
+.navItem {
+  cursor: default;
+}
+
+.main {
+  background-color: white;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+  margin-bottom: 20px;
+}
+
+.section {
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  padding: 0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #eee;
+  padding: 12px 15px;
+  border-bottom: 1px solid #ddd;
+}
+
+.sectionTitle {
+  font-weight: bold;
+  color: #1a1a1a;
+  font-size: 1em;
+}
+
+.sectionAction {
+  font-size: 0.75em;
+  color: white;
+  background-color: #1a1a1a;
+  padding: 6px 12px;
+  border-radius: 3px;
+  white-space: nowrap;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.2s;
+}
+
+.sectionAction:hover {
+  background-color: #333;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 60px 20px;
+  color: #999;
+}
+
+.emptyState p {
+  margin: 10px 0;
+  font-size: 0.95em;
+}
+
+.footer {
+  background-color: #f5f5f5;
+  border-top: 1px solid #ddd;
+  padding: 12px 20px;
+  text-align: right;
+  font-size: 0.85em;
+  color: #666;
+  margin: -20px -20px 0 -20px;
+}
