@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mb-backlog - Filtered Task List (No Results) - 1.0</title>
+    <link rel="stylesheet" href="../templates/styles.css" />
+  </head>
+  <body>
+    <div class="wireframe-container">
+      <div class="wireframe-header">
+        <div class="wireframe-logo">mb-backlog</div>
+        <div class="wireframe-nav">
+          <div>Tasks</div>
+        </div>
+      </div>
+      <div class="wireframe-main">
+        <div class="wireframe-content">
+          <div class="wireframe-section">
+            <div class="wireframe-section-header">
+              <div class="wireframe-section-title">My Tasks</div>
+              <button class="wireframe-section-action">Create New Task</button>
+            </div>
+            <table style="width: 100%; border-collapse: collapse">
+              <thead>
+                <tr style="border-bottom: 2px solid #ddd">
+                  <th style="padding: 2px 6px; text-align: left">
+                    Code
+                    <span style="float: right; margin-left: 8px"
+                      ><button class="wireframe-sort-button">↑</button
+                      ><button class="wireframe-sort-button">↓</button></span
+                    >
+                  </th>
+                  <th style="padding: 2px 6px; text-align: left">
+                    Title
+                    <span style="float: right; margin-left: 8px"
+                      ><button class="wireframe-sort-button">↑</button
+                      ><button class="wireframe-sort-button">↓</button></span
+                    >
+                  </th>
+                  <th style="padding: 2px 6px; text-align: left">
+                    State
+                    <span style="float: right; margin-left: 8px"
+                      ><button class="wireframe-sort-button">↑</button
+                      ><button class="wireframe-sort-button">↓</button></span
+                    >
+                  </th>
+                  <th
+                    class="actions"
+                    style="padding: 2px 12px; text-align: right"
+                  >
+                    Actions
+                  </th>
+                </tr>
+                <tr
+                  style="
+                    border-bottom: 1px solid #eee;
+                    background-color: #f9f9f9;
+                  "
+                >
+                  <td colspan="4" style="padding: 6px">
+                    <input
+                      type="text"
+                      placeholder="Filter by code"
+                      style="
+                        width: 20%;
+                        padding: 4px;
+                        margin-right: 8px;
+                        border: 1px solid #ccc;
+                        border-radius: 4px;
+                      "
+                    />
+                    <input
+                      type="text"
+                      placeholder="Filter by title"
+                      style="
+                        width: 40%;
+                        padding: 4px;
+                        margin-right: 8px;
+                        border: 1px solid #ccc;
+                        border-radius: 4px;
+                      "
+                    />
+                    <select
+                      style="
+                        width: 20%;
+                        padding: 4px;
+                        margin-right: 8px;
+                        border: 1px solid #ccc;
+                        border-radius: 4px;
+                      "
+                    >
+                      <option value="">All States</option>
+                      <option value="To Do">To Do</option>
+                      <option value="In Progress">In Progress</option>
+                      <option value="Done">Done</option>
+                    </select>
+                    <button
+                      style="
+                        padding: 4px 12px;
+                        background-color: #f0f0f0;
+                        border: 1px solid #ccc;
+                        border-radius: 4px;
+                        cursor: pointer;
+                      "
+                    >
+                      Clear Filters
+                    </button>
+                  </td>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td
+                    colspan="4"
+                    style="
+                      padding: 40px;
+                      text-align: center;
+                      color: #999;
+                      font-size: 14px;
+                    "
+                  >
+                    <div style="margin-bottom: 16px; font-size: 18px">
+                      No tasks match the current filters
+                    </div>
+                    <div style="font-size: 12px">
+                      Try adjusting your filter criteria or
+                      <a
+                        href="#"
+                        style="
+                          color: #0066cc;
+                          text-decoration: none;
+                          cursor: pointer;
+                        "
+                        >clear all filters</a
+                      >
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="wireframe-footer">
+        <div style="text-align: center; font-size: 12px; color: #666">
+          Footer content here
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

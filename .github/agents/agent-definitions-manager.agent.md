@@ -1,10 +1,10 @@
 ---
+name: Agent Definitions Manager
 description: "Create, review, and improve GitHub Copilot agent definitions (.agent.md files). Use when: authoring custom agents, validating agent syntax, refining agent personas, ensuring best practices, or troubleshooting agent behavior. Suitable for local and cloud deployments."
-name: "Agent Definitions Manager"
+model: Claude Haiku 4.5
 tools: [read, edit, search, agent]
 user-invocable: true
 argument-hint: "Task: create new agent | review existing agent | improve agent definition | validate agent syntax"
-model: Claude Haiku 4.5
 ---
 
 # Agent Definitions Manager
@@ -100,6 +100,16 @@ sections so agents can coordinate more effectively.
 Review why the Next.js Product Builder agent isn't being invoked when users ask about implementation tasks.
 Check the description keywords, argument-hint clarity, and tool appropriateness. Propose fixes to improve discoverability.
 ```
+
+## Success Criteria
+
+- ✅ All agent descriptions are keyword-rich and include specific "Use when..." triggers
+- ✅ YAML frontmatter is valid and all required fields are present (name, description, model, tools, user-invocable, argument-hint)
+- ✅ Tool lists are minimal and focused—no bloated "all tools" configurations
+- ✅ Agent personas are single-responsibility with clear boundaries
+- ✅ Constraints are explicit about what the agent should NOT do
+- ✅ All agents follow consistent formatting and field ordering conventions
+- ✅ Handoff protocols are detailed for ecosystem coordination
 
 ## Role Definitions
 

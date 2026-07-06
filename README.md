@@ -4,7 +4,7 @@ My personal app for maintaining my personal backlog
 
 ## Summary
 
-**mb-backlog** is a single user application designed for managing and maintaining a personal backlog of tasks. The application provides the user with a centralized platform to manage his tasks. This requirements specification outlines the functional and non-functional requirements for version 1.0 of the mb-backlog application.
+**mb-backlog** is a single user application designed for managing and maintaining a personal backlog of tasks. The application provides the user with a centralized platform to manage their tasks. This requirements specification outlines the functional and non-functional requirements for version 1.0 of the mb-backlog application.
 
 ### Key Objectives
 
@@ -68,11 +68,12 @@ In-browser application using localStorage as data persistance layer.
 
 ### Technology Stack
 
-| Layer    | Technology             | Version          | Justification                                  |
-| -------- | ---------------------- | ---------------- | ---------------------------------------------- |
-| Frontend | Vanilla JavaScript     | ES2025           | No-framevork approach, no external dependecies |
-| Backend  | N/A                    | N/A              | Single user local app                          |
-| Database | Browser's localStorage | localStorage API | Single user local app                          |
+| Layer    | Technology             | Version          | Justification                                |
+| -------- | ---------------------- | ---------------- | -------------------------------------------- |
+| Frontend | React with Next.js     | 16+              | Modern framework with TypeScript type safety |
+| Backend  | Next.js                | 16+              | Modern framework with TypeScript type safety |
+| Database | Browser's localStorage | localStorage API | Single user local app                        |
+| Language | TypeScript             | 6+               | Type-safe implementation and development     |
 
 ---
 
@@ -92,11 +93,11 @@ Developer's local machine
 
 ### Staging
 
-ZDENKA-THINK computer - Windows 10 Pro, IIS, default web site
+ZDENKA-THINK computer - Windows 10 Pro, IIS, default website
 
 ### Production
 
-REZA-ACER computer - Windows 11 Home, IIS, defaul web site
+REZA-ACER computer - Windows 11 Home, IIS, default website
 
 ## Project Iteration
 

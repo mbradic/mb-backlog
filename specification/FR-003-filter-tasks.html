@@ -16,8 +16,10 @@
           <strong>Description:</strong> User can filter tasks by multiple
           columns simultaneously. The filter functionality should support
           filtering by code, title, and state. Multiple filters should be
-          applicable at the same time, and the task list should be updated to
-          show only tasks that match all active filters.
+          applicable at the same time with AND logic (all conditions must
+          match), and the task list should be updated to show only tasks
+          matching all active filters. Filter inputs are displayed in the second
+          header row of the task table.
         </p>
         <p><strong>Related User Role:</strong> Owner</p>
       </div>
@@ -42,6 +44,11 @@
           <li>
             <a href="TC-011-clear-filters.html"
               >TC-011: Clear all active filters</a
+            >
+          </li>
+          <li>
+            <a href="WF-012-empty-filter-results.html"
+              >WF-012: Filtered task list with no matching results</a
             >
           </li>
         </ul>
