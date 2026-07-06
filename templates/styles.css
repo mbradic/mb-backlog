@@ -407,7 +407,7 @@ table tbody tr:hover {
   font-size: 0.8em;
 }
 
-.wireframe-filter-row th {
+.wireframe-filter-row {
   background-color: white;
   padding: 6px 8px;
 }
@@ -433,6 +433,8 @@ table tbody tr:hover {
   border: none;
   cursor: pointer;
   transition: background-color 0.2s;
+  width: 100px;
+  height: 25px;
 }
 
 .wireframe-button:hover {
@@ -450,6 +452,7 @@ table tbody tr:hover {
   font-size: 0.85em;
   cursor: pointer;
   transition: background-color 0.2s;
+  width: 100px;
   height: 25px;
 }
 
