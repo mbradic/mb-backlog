@@ -50,3 +50,53 @@ My personal app for maintaining my personal backlog
 | FR-005 | Create task | User can create a new task by providing all required fields and optionally some or all optional fields | [specification](specification/FR-005-create-task.html) |
 | FR-006 | Edit task | User can edit all task's fields | [specification](specification/FR-006-edit-task.html) |
 | FR-007 | Delete task | User can delete an existing task from the backlog | [specification](specification/FR-007-delete-task.html) |
+
+## Non-functional requirements
+
+None
+
+## Technical Specifications
+
+### Architecture
+
+In-browser application using localStorage as data persistance layer.
+
+### Technology Stack
+
+| Layer | Technology | Version | Justification |
+| ----- | ---------- | ------- | ------------- |
+| Frontend | Vanilla JavaScript | ES2025 |	No-framevork approach, no external dependecies
+| Backend  | N/A |	N/A | Single user local app	
+| Database | Browser's localStorage |	localStorage API | Single user local app
+---
+
+### API Specifications
+
+No API
+
+### Integration Points
+
+No integration with external systems or applications
+
+## Environments
+
+### Development
+
+Developer's local machine
+
+### Staging
+
+ZDENKA-THINK computer - Windows 10 Pro, IIS, default web site
+
+### Production
+
+REZA-ACER computer - Windows 11 Home, IIS, defaul web site
+
+## Project Iteration
+
+| Step | Agent                     | Description                                          |
+| ---- | ------------------------- | ---------------------------------------------------- |
+| 1    | Agent Definitions Manager | Review agent's definitions in .github/agents folder. |
+| 2    | Agent Definitions Manager | Presents review results and proposes improvemets to the Owner.                |
+| 3    | Agent Definitions Manager | Waits for the Owner to select what imrovements to impelent                   |
+| 4    | Agent Definitions Manager | Implements proposed improvements              |
