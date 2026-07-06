@@ -12,9 +12,24 @@
 
 .taskTable th,
 .taskTable td {
-  padding: 8px 10px;
+  padding: 2px 6px;
   text-align: left;
   border: 1px solid #ddd;
+}
+
+.taskTable th {
+  cursor: default;
+  user-select: none;
+  padding: 2px 6px;
+}
+
+.actions {
+  text-align: right;
+  padding: 2px 12px !important;
+}
+
+th.actions {
+  padding: 2px 12px !important;
 }
 
 .taskTable tbody tr:nth-child(even) {
@@ -25,14 +40,36 @@
   background-color: #f0f0f0;
 }
 
-.taskTable th {
-  cursor: pointer;
-  user-select: none;
+.sortButtonsContainer {
+  float: right;
+  margin-left: 8px;
 }
 
-.actions {
-  text-align: right;
-  padding: 8px 12px;
+.sortButton {
+  display: inline-block;
+  background-color: white;
+  color: #1a1a1a;
+  border: 1px solid #ccc;
+  padding: 0;
+  border-radius: 3px;
+  margin: 0 2px 0 0;
+  font-size: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  width: 25px;
+  height: 25px;
+  line-height: 23px;
+  text-align: center;
+  font-family: inherit;
+}
+
+.sortButton:hover {
+  background-color: #f0f0f0;
+}
+
+.sortButtonActive {
+  background-color: #e0e0e0;
+  font-weight: bold;
 }
 
 .actionButton {
@@ -58,13 +95,13 @@
 }
 
 .filterRow td {
-  padding: 6px 10px;
+  padding: 6px 6px;
   vertical-align: middle;
 }
 
 .filterInput {
   width: 100%;
-  padding: 6px;
+  padding: 4px;
   border: 1px solid #bbb;
   border-radius: 3px;
   font-size: 0.9em;

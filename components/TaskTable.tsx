@@ -9,6 +9,10 @@ interface TaskTableProps {
   sortColumn: "code" | "title" | "state" | null;
   sortDirection: "asc" | "desc";
   onSort: (column: "code" | "title" | "state") => void;
+  onSortDirectional?: (
+    column: "code" | "title" | "state",
+    direction: "asc" | "desc",
+  ) => void;
   onView: (task: Task) => void;
   onEdit: (task: Task) => void;
   onDelete: (task: Task) => void;
@@ -26,6 +30,7 @@ export default function TaskTable({
   sortColumn,
   sortDirection,
   onSort,
+  onSortDirectional,
   onView,
   onEdit,
   onDelete,
@@ -33,9 +38,30 @@ export default function TaskTable({
   onFilterChange,
   onClearFilters,
 }: TaskTableProps) {
-  const getSortIndicator = (column: "code" | "title" | "state") => {
-    if (sortColumn !== column) return " ↕";
-    return sortDirection === "asc" ? " ↑" : " ↓";
+  const handleSortButton = (
+    column: "code" | "title" | "state",
+    direction: "asc" | "desc",
+  ) => {
+    if (onSortDirectional) {
+      onSortDirectional(column, direction);
+    } else {
+      // Fallback: use the toggle API
+      if (sortColumn === column && sortDirection === direction) {
+        // Already sorted in this direction, no action
+        return;
+      }
+      onSort(column);
+    }
+  };
+
+  const getSortButtonClass = (
+    column: "code" | "title" | "state",
+    direction: "asc" | "desc",
+  ) => {
+    if (sortColumn === column && sortDirection === direction) {
+      return `${styles.sortButton} ${styles.sortButtonActive}`;
+    }
+    return styles.sortButton;
   };
 
   const handleFilterInputChange = (
@@ -52,14 +78,62 @@ export default function TaskTable({
     <table className={styles.taskTable}>
       <thead>
         <tr>
-          <th onClick={() => onSort("code")} style={{ cursor: "pointer" }}>
-            Code{getSortIndicator("code")}
+          <th>
+            Code
+            <span className={styles.sortButtonsContainer}>
+              <button
+                className={getSortButtonClass("code", "asc")}
+                onClick={() => handleSortButton("code", "asc")}
+                title="Sort ascending"
+              >
+                ↑
+              </button>
+              <button
+                className={getSortButtonClass("code", "desc")}
+                onClick={() => handleSortButton("code", "desc")}
+                title="Sort descending"
+              >
+                ↓
+              </button>
+            </span>
           </th>
-          <th onClick={() => onSort("title")} style={{ cursor: "pointer" }}>
-            Title{getSortIndicator("title")}
+          <th>
+            Title
+            <span className={styles.sortButtonsContainer}>
+              <button
+                className={getSortButtonClass("title", "asc")}
+                onClick={() => handleSortButton("title", "asc")}
+                title="Sort ascending"
+              >
+                ↑
+              </button>
+              <button
+                className={getSortButtonClass("title", "desc")}
+                onClick={() => handleSortButton("title", "desc")}
+                title="Sort descending"
+              >
+                ↓
+              </button>
+            </span>
           </th>
-          <th onClick={() => onSort("state")} style={{ cursor: "pointer" }}>
-            State{getSortIndicator("state")}
+          <th>
+            State
+            <span className={styles.sortButtonsContainer}>
+              <button
+                className={getSortButtonClass("state", "asc")}
+                onClick={() => handleSortButton("state", "asc")}
+                title="Sort ascending"
+              >
+                ↑
+              </button>
+              <button
+                className={getSortButtonClass("state", "desc")}
+                onClick={() => handleSortButton("state", "desc")}
+                title="Sort descending"
+              >
+                ↓
+              </button>
+            </span>
           </th>
           <th className={styles.actions}>Actions</th>
         </tr>

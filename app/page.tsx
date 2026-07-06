@@ -57,6 +57,14 @@ export default function Home() {
     }
   };
 
+  const handleSortDirectional = (
+    column: "code" | "title" | "state",
+    direction: "asc" | "desc",
+  ) => {
+    setSortColumn(column);
+    setSortDirection(direction);
+  };
+
   const handleApplyFilters = (newFilters: {
     code: string;
     title: string;
@@ -162,6 +170,7 @@ export default function Home() {
                   sortColumn={sortColumn}
                   sortDirection={sortDirection}
                   onSort={handleSort}
+                  onSortDirectional={handleSortDirectional}
                   onView={handleViewTask}
                   onEdit={handleEditClick}
                   onDelete={handleDeleteClick}
