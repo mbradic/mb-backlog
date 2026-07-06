@@ -14,13 +14,16 @@ My personal app for maintaining my personal backlog
 - Ensure intuitive user experience for personal productivity
 
 ### Scope
+
 **In Scope:**
+
 - Centralized platform for personal backlog management
 - Easy creation and management of tasks
 - Flexible filtering and sorting of tasks
 - Intuitive user interface for personal productivity
 
 **Out of Scope:**
+
 - Authentication and authorization features
 - User management and role-based access control
 - Log in and registration functionality
@@ -29,11 +32,13 @@ My personal app for maintaining my personal backlog
 - Third-party integrations and external system connections
 
 ### Target Users
+
 - **Owner:** A single user who needs to manage tasks in a centralized location.
 
 ## Data structures
 
 ### Task
+
 - **code**: A unique identifier for the task (string, required)
 - **title**: A brief title for the task (string, required)
 - **state**: The current state of the task (string, e.g., "To Do", "In Progress", "Done", required)
@@ -41,15 +46,15 @@ My personal app for maintaining my personal backlog
 
 ## Functional Requirements
 
-| ID | Title | Description | Link |
-|----|---------------|-------------|---|
-| FR-001 | View tasks | User can view a list of all tasks with their required fields | [specification](specification/FR-001-view-tasks.html) |
-| FR-002 | Sort tasks | User can sort tasks by a single column | [specification](specification/FR-002-sort-tasks.html) |
-| FR-003 | Filter tasks | User can filter tasks by multiple columns | [specification](specification/FR-003-filter-tasks.html) |
-| FR-004 | View task details | User can view task detail with all it's fields | [specification](specification/FR-004-view-task-details.html) |
-| FR-005 | Create task | User can create a new task by providing all required fields and optionally some or all optional fields | [specification](specification/FR-005-create-task.html) |
-| FR-006 | Edit task | User can edit all task's fields | [specification](specification/FR-006-edit-task.html) |
-| FR-007 | Delete task | User can delete an existing task from the backlog | [specification](specification/FR-007-delete-task.html) |
+| ID     | Title             | Description                                                                                            | Link                                                         |
+| ------ | ----------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| FR-001 | View tasks        | User can view a list of all tasks with their required fields                                           | [specification](specification/FR-001-view-tasks.html)        |
+| FR-002 | Sort tasks        | User can sort tasks by a single column                                                                 | [specification](specification/FR-002-sort-tasks.html)        |
+| FR-003 | Filter tasks      | User can filter tasks by multiple columns                                                              | [specification](specification/FR-003-filter-tasks.html)      |
+| FR-004 | View task details | User can view task detail with all it's fields                                                         | [specification](specification/FR-004-view-task-details.html) |
+| FR-005 | Create task       | User can create a new task by providing all required fields and optionally some or all optional fields | [specification](specification/FR-005-create-task.html)       |
+| FR-006 | Edit task         | User can edit all task's fields                                                                        | [specification](specification/FR-006-edit-task.html)         |
+| FR-007 | Delete task       | User can delete an existing task from the backlog                                                      | [specification](specification/FR-007-delete-task.html)       |
 
 ## Non-functional requirements
 
@@ -63,11 +68,12 @@ In-browser application using localStorage as data persistance layer.
 
 ### Technology Stack
 
-| Layer | Technology | Version | Justification |
-| ----- | ---------- | ------- | ------------- |
-| Frontend | Vanilla JavaScript | ES2025 |	No-framevork approach, no external dependecies
-| Backend  | N/A |	N/A | Single user local app	
-| Database | Browser's localStorage |	localStorage API | Single user local app
+| Layer    | Technology             | Version          | Justification                                  |
+| -------- | ---------------------- | ---------------- | ---------------------------------------------- |
+| Frontend | Vanilla JavaScript     | ES2025           | No-framevork approach, no external dependecies |
+| Backend  | N/A                    | N/A              | Single user local app                          |
+| Database | Browser's localStorage | localStorage API | Single user local app                          |
+
 ---
 
 ### API Specifications
@@ -94,9 +100,13 @@ REZA-ACER computer - Windows 11 Home, IIS, defaul web site
 
 ## Project Iteration
 
-| Step | Agent                     | Description                                          |
-| ---- | ------------------------- | ---------------------------------------------------- |
-| 1    | Agent Definitions Manager | Review agent's definitions in .github/agents folder. |
-| 2    | Agent Definitions Manager | Presents review results and proposes improvemets to the Owner.                |
-| 3    | Agent Definitions Manager | Waits for the Owner to select what imrovements to impelent                   |
-| 4    | Agent Definitions Manager | Implements proposed improvements              |
+| Step | Agent                         | Description                                                    |
+| ---- | ----------------------------- | -------------------------------------------------------------- |
+| 1    | Agent Definitions Manager     | Review agent's definitions in `.github/agents` folder.         |
+| 2    | Agent Definitions Manager     | Presents review results and proposes improvemets to the Owner. |
+| 3    | Agent Definitions Manager     | Waits for the Owner to select what imrovements to impelent.    |
+| 4    | Agent Definitions Manager     | Implements proposed improvements.                              |
+| 5    | Product Documentation Manager | Reviews `README.md` and linked documents.                      |
+| 6    | Product Documentation Manager | Presents review results and proposes improvemets to the Owner. |
+| 7    | Product Documentation Manager | Waits for the Owner to select what imrovements to impelent.    |
+| 8    | Product Documentation Manager | Implements proposed improvements.                              |
