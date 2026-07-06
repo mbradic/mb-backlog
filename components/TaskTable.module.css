@@ -51,3 +51,45 @@
 .actionButton:hover {
   background-color: #f0f0f0;
 }
+
+.filterRow {
+  background-color: #f5f5f5;
+  border-bottom: 1px solid #ddd;
+}
+
+.filterRow td {
+  padding: 6px 10px;
+  vertical-align: middle;
+}
+
+.filterInput {
+  width: 100%;
+  padding: 6px;
+  border: 1px solid #bbb;
+  border-radius: 3px;
+  font-size: 0.9em;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.filterInput:focus {
+  outline: none;
+  border-color: #4a9eff;
+  background-color: #fff;
+}
+
+.clearButton {
+  background-color: white;
+  color: #1a1a1a;
+  border: 1px solid #ccc;
+  padding: 5px 11px;
+  border-radius: 3px;
+  font-size: 0.85em;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-family: inherit;
+}
+
+.clearButton:hover {
+  background-color: #f0f0f0;
+}

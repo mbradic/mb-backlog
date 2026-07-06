@@ -433,7 +433,7 @@ table tbody tr:hover {
   border: none;
   cursor: pointer;
   transition: background-color 0.2s;
-  width: 100px;
+  width: 75px;
   height: 25px;
 }
 
@@ -452,7 +452,7 @@ table tbody tr:hover {
   font-size: 0.85em;
   cursor: pointer;
   transition: background-color 0.2s;
-  width: 100px;
+  width: 75px;
   height: 25px;
 }
 

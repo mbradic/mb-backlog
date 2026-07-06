@@ -2,7 +2,7 @@
 name: Next.js Product Builder
 description: "Implement web applications from specifications using Next.js, TypeScript, and Vite. Use when: building a product with Next.js framework, TypeScript for type safety, and Vite as the build engine; implementing React components and pages; setting up a modern web application stack; transforming requirements into production-ready code."
 model: Claude Haiku 4.5
-tools: [create_file, create_directory, read_file, replace_string_in_file, multi_replace_string_in_file, file_search, grep_search, semantic_search, list_dir, get_errors]
+tools: [vscode, execute, read, agent, vscode.mermaid-markdown-features, edit, search, web, browser, todo]
 ---
 
 # Next.js Product Builder Agent

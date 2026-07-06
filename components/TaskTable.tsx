@@ -12,6 +12,13 @@ interface TaskTableProps {
   onView: (task: Task) => void;
   onEdit: (task: Task) => void;
   onDelete: (task: Task) => void;
+  filters: { code: string; title: string; state: string };
+  onFilterChange: (filters: {
+    code: string;
+    title: string;
+    state: string;
+  }) => void;
+  onClearFilters: () => void;
 }
 
 export default function TaskTable({
@@ -22,10 +29,23 @@ export default function TaskTable({
   onView,
   onEdit,
   onDelete,
+  filters,
+  onFilterChange,
+  onClearFilters,
 }: TaskTableProps) {
   const getSortIndicator = (column: "code" | "title" | "state") => {
     if (sortColumn !== column) return " ↕";
     return sortDirection === "asc" ? " ↑" : " ↓";
+  };
+
+  const handleFilterInputChange = (
+    column: "code" | "title" | "state",
+    value: string,
+  ) => {
+    onFilterChange({
+      ...filters,
+      [column]: value,
+    });
   };
 
   return (
@@ -42,6 +62,40 @@ export default function TaskTable({
             State{getSortIndicator("state")}
           </th>
           <th className={styles.actions}>Actions</th>
+        </tr>
+        <tr className={styles.filterRow}>
+          <td>
+            <input
+              type="text"
+              placeholder="Filter..."
+              value={filters.code}
+              onChange={(e) => handleFilterInputChange("code", e.target.value)}
+              className={styles.filterInput}
+            />
+          </td>
+          <td>
+            <input
+              type="text"
+              placeholder="Filter..."
+              value={filters.title}
+              onChange={(e) => handleFilterInputChange("title", e.target.value)}
+              className={styles.filterInput}
+            />
+          </td>
+          <td>
+            <input
+              type="text"
+              placeholder="Filter..."
+              value={filters.state}
+              onChange={(e) => handleFilterInputChange("state", e.target.value)}
+              className={styles.filterInput}
+            />
+          </td>
+          <td className={styles.actions}>
+            <button className={styles.clearButton} onClick={onClearFilters}>
+              Clear
+            </button>
+          </td>
         </tr>
       </thead>
       <tbody>

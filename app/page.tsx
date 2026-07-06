@@ -13,7 +13,6 @@ import {
   getStorageSize,
 } from "@/lib/taskStorage";
 import TaskTable from "@/components/TaskTable";
-import FilterPanel from "@/components/FilterPanel";
 import TaskForm from "@/components/TaskForm";
 import TaskDetails from "@/components/TaskDetails";
 import DeleteConfirmation from "@/components/DeleteConfirmation";
@@ -158,21 +157,18 @@ export default function Home() {
                   <p>Click "Create New Task" to get started</p>
                 </div>
               ) : (
-                <>
-                  <FilterPanel
-                    onApplyFilters={handleApplyFilters}
-                    onClearFilters={handleClearFilters}
-                  />
-                  <TaskTable
-                    tasks={filteredTasks}
-                    sortColumn={sortColumn}
-                    sortDirection={sortDirection}
-                    onSort={handleSort}
-                    onView={handleViewTask}
-                    onEdit={handleEditClick}
-                    onDelete={handleDeleteClick}
-                  />
-                </>
+                <TaskTable
+                  tasks={filteredTasks}
+                  sortColumn={sortColumn}
+                  sortDirection={sortDirection}
+                  onSort={handleSort}
+                  onView={handleViewTask}
+                  onEdit={handleEditClick}
+                  onDelete={handleDeleteClick}
+                  filters={filters}
+                  onFilterChange={handleApplyFilters}
+                  onClearFilters={handleClearFilters}
+                />
               )}
             </div>
           </>
