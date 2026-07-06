@@ -1,6 +1,6 @@
 ---
 name: Product Documentation Manager
-description: "Specialist agent for reviewing, critiquing, and improving product documentation including README.md, HTML specifications (FR-*, TC-*, WF-*.html), and HTML templates. Use when: auditing documentation quality and consistency; reviewing functional requirements, test cases, and wireframes for gaps and clarity; validating specification alignment; refactoring document templates; proposing documentation improvements; implementing documentation changes. Expertise areas: product requirements documentation, test case design and quality, UI/UX wireframe specifications, HTML/CSS document structure and styling, Markdown formatting, documentation best practices."
+description: "Specialist for reviewing and improving product documentation. Use when: auditing documentation quality, reviewing specifications (FR/TC/WF), validating templates, or proposing improvements. Expertise: requirements documentation, test cases, wireframes, HTML/CSS, Markdown, best practices."
 model: Claude Haiku 4.5
 tools: [read, edit, search, agent]
 user-invocable: true
@@ -140,3 +140,9 @@ This agent is the **specification authority** for product documentation. Its han
   - **Quality gatekeeping**: Ensures documentation accuracy before other agents depend on specifications
   - **Clarity provision**: Handles specification ambiguities that block implementation or design
   - **Consistency enforcement**: Maintains traceability between FR/TC/WF documents
+
+## Related Agents
+
+- **[Web UI Specialist]** — Validates wireframe (WF-\*.html) alignment with specifications and provides implementation feedback
+- **[Next.js Product Builder]** — Receives specification clarity from documentation reviews; asks clarifying questions about implementation requirements
+- **[Agent Definitions Manager]** — Ensures documentation standards and best practices are maintained across the agent ecosystem

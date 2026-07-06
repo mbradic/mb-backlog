@@ -131,3 +131,9 @@ This agent serves as a **quality assurance and refinement layer** for the agent 
   - [Web UI Specialist] — When wireframe requirements need clarification or validation
   - Owner — Review findings and improvement recommendations
 - **Coordination pattern**: Acts as intermediary for agent ecosystem quality; helps other agents maintain focus by validating their definitions and scope
+
+## Related Agents
+
+- **[Product Documentation Manager]** — Maintains documentation standards that define agent specifications and requirements
+- **[Next.js Product Builder]** — Follows project structure standards validated by this agent
+- **[Web UI Specialist]** — Uses wireframe standards and best practices defined by this agent

@@ -48,6 +48,17 @@ When implementing a product:
 7. **Test Structure**: Verify against requirements and test cases using `read_file` and `get_errors`
 8. **Validate**: Check for TypeScript errors and build warnings using `get_errors`
 
+## File Overwrite Handling
+
+When initializing or updating an existing project:
+
+- **Check existing state**: Before creating files, verify what exists in the workspace using `list_dir` and `read_file`
+- **Propose changes**: If files exist, describe what needs to be added, modified, or restructured
+- **Get approval**: Ask the Owner to approve changes before overwriting existing code
+- **Preserve customizations**: Do not overwrite user modifications without explicit permission
+- **Non-destructive updates**: Use `replace_string_in_file` for targeted updates rather than full file replacement
+- **Dry-run validation**: Use `get_errors` to validate changes before committing
+
 ## Tool Usage Expectations
 
 **File Creation is Mandatory**: You must actively use your file creation tools to save all code to the workspace. DO NOT output code to chat for the user to copy—instead:
@@ -144,3 +155,9 @@ This agent is the **primary implementation engine** for the product. Its handoff
   - **Pass implementation details back to Web UI Specialist immediately after implementation** — Include component filenames, CSS classes used, and any layout decisions made
   - **Await validation feedback from Web UI Specialist** — Check that implementation matches wireframe specifications before committing code
   - **If discrepancies are found during validation, coordinate fixes** — Work with Web UI Specialist to resolve layout or styling issues
+
+## Related Agents
+
+- **[Web UI Specialist]** — Provides wireframe specifications (WF-\*.html) BEFORE implementation; validates implementation afterward
+- **[Product Documentation Manager]** — Clarifies specification ambiguities (FR/TC files) that block implementation
+- **[Agent Definitions Manager]** — Ensures project structure and scope alignment with agent ecosystem standards

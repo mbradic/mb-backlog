@@ -71,6 +71,42 @@ Wireframes follow this standard pattern:
 - ✅ Clear component hierarchy and user interaction flows
 - ✅ All wireframes use relative stylesheet link: `href="styles.css"`
 
+## Definition of Done (Wireframe Validation Checklist)
+
+Use this checklist when validating wireframes or implementation against wireframe specifications:
+
+### Structure Validation
+
+- [ ] HTML is valid HTML5 with proper DOCTYPE
+- [ ] Element hierarchy matches conceptual design (logical nesting)
+- [ ] Semantic HTML elements used (form, button, input, nav, section, etc.)
+- [ ] All interactive elements are properly labeled
+- [ ] Accessibility attributes present (alt text, aria-labels where needed)
+
+### CSS & Styling
+
+- [ ] All CSS classes follow `wireframe-*` naming convention
+- [ ] Classes are consistent across all wireframes
+- [ ] Layout is responsive and works with viewport meta tag
+- [ ] Spacing and alignment follow established patterns
+- [ ] Color and typography consistent with template standards
+
+### Specification Alignment
+
+- [ ] Wireframe accurately depicts FR (Functional Requirement) specifications
+- [ ] All elements mentioned in corresponding TC (Test Case) files are present
+- [ ] User interaction flows match test case expectations
+- [ ] Field labels and form structure match requirements
+- [ ] Button text and CTA wording matches specification
+
+### Consistency & Quality
+
+- [ ] Component patterns match existing wireframes
+- [ ] No duplicate or orphaned CSS classes
+- [ ] All CSS referenced in wireframe exists in styles.css
+- [ ] File follows template structure exactly
+- [ ] Documentation and comments are clear
+
 ## Quick Start Examples
 
 **Example 1 - Create wireframe:**
@@ -128,3 +164,9 @@ This agent is the **design authority** for UI/UX specification. Its handoff rela
   - **Receive implementation feedback from Next.js Product Builder IMMEDIATELY AFTER their implementation** — Reactive validation
   - **Perform validation within 24 hours of receiving implementation** — Timely feedback loop
   - **Request corrections if needed** — Do not approve implementation if discrepancies exist
+
+## Related Agents
+
+- **[Next.js Product Builder]** — Receives wireframe specifications before implementation; sends implementation details for validation
+- **[Product Documentation Manager]** — Ensures FR/TC requirements align with wireframe designs
+- **[Agent Definitions Manager]** — Maintains wireframe standards and validates design methodology
