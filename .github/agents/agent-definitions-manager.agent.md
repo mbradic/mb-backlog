@@ -74,24 +74,28 @@ When reviewing an agent:
 ## Quick Start Examples
 
 **Example 1 - Create a new agent:**
+
 ```
 Create a new agent for validating test case documents. It should check that all test cases
 have clear preconditions, steps, and expected results. It should report gaps and inconsistencies.
 ```
 
 **Example 2 - Review existing agent:**
+
 ```
 Review the Next.js Product Builder agent definition. Check for tool bloat, unclear descriptions,
 and constraint gaps. Provide specific improvement recommendations.
 ```
 
 **Example 3 - Improve agent definition:**
+
 ```
 Improve the agent definitions in .github/agents/ to add Quick Start Examples and Handoff Protocol
 sections so agents can coordinate more effectively.
 ```
 
 **Example 4 - Error Recovery (Troubleshooting):**
+
 ```
 Review why the Next.js Product Builder agent isn't being invoked when users ask about implementation tasks.
 Check the description keywords, argument-hint clarity, and tool appropriateness. Propose fixes to improve discoverability.

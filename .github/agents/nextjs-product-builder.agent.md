@@ -97,6 +97,7 @@ The agent has succeeded when:
 ## Quick Start Examples
 
 **Example 1 - Implement a feature:**
+
 ```
 Implement FR-005 (Create Task feature) for the mb-backlog application. Read the specification
 and test cases in specification/FR-005-create-task.html and related TC files. Build the TaskForm
@@ -104,12 +105,14 @@ component and integrate it with the main application.
 ```
 
 **Example 2 - Build a component:**
+
 ```
 Create a TaskTable component that displays all tasks with sorting and filtering capabilities
 based on the wireframe specification in WF-002-task-list.html. Use TypeScript and CSS Modules.
 ```
 
 **Example 3 - Implement entire application:**
+
 ```
 Implement the complete mb-backlog application using Next.js and TypeScript. Use all specifications
 in specification/ folder, follow wireframes in WF-*.html files, and implement all functional
@@ -117,6 +120,7 @@ requirements FR-001 through FR-007.
 ```
 
 **Example 4 - Error Recovery (Troubleshooting):**
+
 ```
 I started implementing FR-005 (Create Task), but the wireframe in WF-008-create-task-form.html seems
 ambiguous about the form layout. The specification doesn't clearly define the field order. Help me
@@ -128,14 +132,14 @@ request clarification from the Web UI Specialist before proceeding with implemen
 This agent is the **primary implementation engine** for the product. Its handoff relationships are:
 
 - **Receives from**:
-  - [Web UI Specialist] — Wireframe designs and layout specifications (WF-*.html files) **[Required before implementation]**
+  - [Web UI Specialist] — Wireframe designs and layout specifications (WF-\*.html files) **[Required before implementation]**
   - [Agent Definitions Manager] — Guidance on project structure and scope validation
-  - Owner — Feature requirements and specifications (FR-*.html, TC-*.html files)
+  - Owner — Feature requirements and specifications (FR-_.html, TC-_.html files)
 - **Delivers to**:
   - [Web UI Specialist] — Component implementation details and layout feedback **[Immediately after implementation, for validation]**
   - Owner — Completed, production-ready code files **[Upon feature completion]**
-- **Coordination pattern**: 
-  - **Always cross-reference wireframes (WF-*.html) BEFORE implementing UI components** — Check component names, layout structure, and interaction patterns
+- **Coordination pattern**:
+  - **Always cross-reference wireframes (WF-\*.html) BEFORE implementing UI components** — Check component names, layout structure, and interaction patterns
   - **Request wireframe review immediately if layout or component structure seems unclear** — Do not proceed with implementation until clarification received
   - **Pass implementation details back to Web UI Specialist immediately after implementation** — Include component filenames, CSS classes used, and any layout decisions made
   - **Await validation feedback from Web UI Specialist** — Check that implementation matches wireframe specifications before committing code

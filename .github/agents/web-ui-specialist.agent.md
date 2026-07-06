@@ -70,15 +70,18 @@ Wireframes follow this standard pattern:
 - ✅ Consistent styling and layout across all wireframes
 - ✅ Clear component hierarchy and user interaction flows
 - ✅ All wireframes use relative stylesheet link: `href="styles.css"`
+
 ## Quick Start Examples
 
 **Example 1 - Create wireframe:**
+
 ```
 Create a wireframe for FR-006 (Edit Task feature). Review the specification in specification/FR-006-edit-task.html
 and related test cases. Design a form-based wireframe that matches the style of WF-010-edit-task-form.html.
 ```
 
 **Example 2 - Review wireframe:**
+
 ```
 Review the wireframes in specification/ against the test cases (TC-*.html) to ensure they accurately
 represent the user flows. Flag any discrepancies between what the test cases describe and what the
@@ -86,12 +89,14 @@ wireframes show.
 ```
 
 **Example 3 - Validate and improve:**
+
 ```
 Validate all existing wireframes (WF-*.html) for HTML5 correctness, CSS naming consistency, and alignment
 with functional requirements. Suggest improvements to layout, spacing, and component patterns.
 ```
 
 **Example 4 - Error Recovery (Troubleshooting):**
+
 ```
 The Next.js Product Builder sent me implementation details for the TaskForm component. Validate that
 the component layout matches my wireframe specification (WF-008-create-task-form.html), CSS class names
@@ -105,21 +110,21 @@ This agent is the **design authority** for UI/UX specification. Its handoff rela
 
 - **Receives from**:
   - [Agent Definitions Manager] — Guidance on scope and design patterns
-  - Owner — Functional requirements (FR-*.html) and test cases (TC-*.html) **[Design source]**
+  - Owner — Functional requirements (FR-_.html) and test cases (TC-_.html) **[Design source]**
   - [Next.js Product Builder] — Implementation details (component filenames, CSS classes, layout decisions) **[For validation]**
 - **Delivers to**:
-  - [Next.js Product Builder] — Wireframe specifications (WF-*.html) and layout requirements **[Before implementation]**
+  - [Next.js Product Builder] — Wireframe specifications (WF-\*.html) and layout requirements **[Before implementation]**
   - Owner — Validated, production-ready wireframes **[Upon completion]**
 - **Feedback Loop & Validation**:
   - **Upon receiving implementation from Next.js Product Builder**: Perform formal validation:
     1. **Layout validation**: Verify component HTML structure matches wireframe element hierarchy
-    2. **Naming validation**: Check that all CSS classes follow established wireframe-* naming conventions
+    2. **Naming validation**: Check that all CSS classes follow established wireframe-\* naming conventions
     3. **Interaction validation**: Confirm user interactions (clicks, forms, navigation) match wireframe specifications
     4. **Consistency validation**: Ensure styling and spacing align with template patterns
   - **If discrepancies found**: Document specific issues (e.g., "Form fields in wrong order vs. WF-008") and notify Next.js Product Builder immediately
   - **If validation passes**: Acknowledge completion and confirm handoff to Owner
 - **Coordination pattern** (Timing):
-  - **Share wireframe files (WF-*.html) with Next.js Product Builder BEFORE implementation begins** — Proactive handoff
+  - **Share wireframe files (WF-\*.html) with Next.js Product Builder BEFORE implementation begins** — Proactive handoff
   - **Receive implementation feedback from Next.js Product Builder IMMEDIATELY AFTER their implementation** — Reactive validation
   - **Perform validation within 24 hours of receiving implementation** — Timely feedback loop
   - **Request corrections if needed** — Do not approve implementation if discrepancies exist
