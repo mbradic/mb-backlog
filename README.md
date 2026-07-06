@@ -103,11 +103,15 @@ REZA-ACER computer - Windows 11 Home, IIS, default website
 
 | Step | Agent                         | Description                                                    |
 | ---- | ----------------------------- | -------------------------------------------------------------- |
-| 1    | Agent Definitions Manager     | Review agent's definitions in `.github/agents` folder.         |
-| 2    | Agent Definitions Manager     | Presents review results and proposes improvemets to the Owner. |
-| 3    | Agent Definitions Manager     | Waits for the Owner to select what imrovements to impelent.    |
-| 4    | Agent Definitions Manager     | Implements proposed improvements.                              |
-| 5    | Product Documentation Manager | Reviews `README.md` and linked documents.                      |
-| 6    | Product Documentation Manager | Presents review results and proposes improvemets to the Owner. |
-| 7    | Product Documentation Manager | Waits for the Owner to select what imrovements to impelent.    |
-| 8    | Product Documentation Manager | Implements proposed improvements.                              |
+| 01   | Agent Definitions Manager     | Review agent's definitions in `.github/agents` folder.         |
+| 02   | Agent Definitions Manager     | Presents review results and proposes improvemets to the Owner. |
+| 03   | Agent Definitions Manager     | Waits for the Owner to select what imrovements to impelent.    |
+| 04   | Agent Definitions Manager     | Implements proposed improvements.                              |
+| 05   | Product Documentation Manager | Reviews templates in `templates`.                              |
+| 06   | Product Documentation Manager | Presents review results and proposes improvemets to the Owner. |
+| 07   | Product Documentation Manager | Waits for the Owner to select what imrovements to impelent.    |
+| 08   | Product Documentation Manager | Implements proposed improvements.                              |
+| 09   | Product Documentation Manager | Reviews `README.md` and linked documents.                      |
+| 10   | Product Documentation Manager | Presents review results and proposes improvemets to the Owner. |
+| 11   | Product Documentation Manager | Waits for the Owner to select what imrovements to impelent.    |
+| 12   | Product Documentation Manager | Implements proposed improvements.                              |
