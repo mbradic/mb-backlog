@@ -48,6 +48,8 @@ My personal app for maintaining my personal backlog
 
 See the [Product Backlog](specification/product-backlog.md) for functional requirements and their specifications.
 
+See the [next release plan](specification/next-release.md) for the proposed subset of requirements.
+
 ## Non-functional requirements
 
 None
