@@ -19,7 +19,7 @@ export default function TaskForm({
 }: TaskFormProps) {
   const [code, setCode] = useState(task?.code || "");
   const [title, setTitle] = useState(task?.title || "");
-  const [state, setState] = useState(task?.state || "");
+  const [state, setState] = useState(isEdit ? task?.state || "" : "To Do");
   const [description, setDescription] = useState(task?.description || "");
   const [error, setError] = useState("");
 
@@ -89,11 +89,15 @@ export default function TaskForm({
           <label>
             <strong>State (Required):</strong>
           </label>
-          <select value={state} onChange={(e) => setState(e.target.value)}>
-            <option value="">-- Select State --</option>
+          <select
+            value={state}
+            onChange={(e) => setState(e.target.value)}
+            disabled={!isEdit}
+          >
+            {isEdit && <option value="">-- Select State --</option>}
             <option value="To Do">To Do</option>
-            <option value="In Progress">In Progress</option>
-            <option value="Done">Done</option>
+            {isEdit && <option value="In Progress">In Progress</option>}
+            {isEdit && <option value="Done">Done</option>}
           </select>
         </div>
 

@@ -57,7 +57,7 @@ export function addTask(task: Task): boolean {
     return false;
   }
 
-  tasks.push(task);
+  tasks.push({ ...task, state: "To Do" });
   saveTasks(tasks);
   return true;
 }
