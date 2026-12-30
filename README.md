@@ -56,6 +56,8 @@ My personal app for maintaining my personal backlog
 | FR-006 | Edit task         | User can edit all task's fields                                                                        | [specification](specification/FR-006-edit-task.html)         |
 | FR-007 | Delete task       | User can delete an existing task from the backlog                                                      | [specification](specification/FR-007-delete-task.html)       |
 
+See the [next release plan](specification/next-release.html) for the proposed subset of requirements.
+
 ## Non-functional requirements
 
 None
