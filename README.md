@@ -46,7 +46,7 @@ My personal app for maintaining my personal backlog
 
 ## Functional Requirements
 
-See the [Product Backlog](specification/product-backlog.html) for functional requirements and their specifications.
+See the [Product Backlog](specification/product-backlog.md) for functional requirements and their specifications.
 
 ## Non-functional requirements
 
