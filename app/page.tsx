@@ -1,17 +1,18 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import type { Session } from "@supabase/supabase-js";
 import { Task } from "@/types/index";
 import {
   loadTasks,
-  saveTasks,
   addTask,
   updateTask,
   deleteTask,
   filterTasks,
   sortTasks,
-  getStorageSize,
 } from "@/lib/taskStorage";
+import { supabase } from "@/lib/supabase";
+import Authentication from "@/components/Authentication";
 import TaskTable from "@/components/TaskTable";
 import TaskForm from "@/components/TaskForm";
 import TaskDetails from "@/components/TaskDetails";
@@ -21,6 +22,28 @@ import styles from "./page.module.css";
 type View = "list" | "create" | "edit" | "details";
 
 export default function Home() {
+  const [session, setSession] = useState<Session | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!supabase) {
+      setLoading(false);
+      return;
+    }
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      setSession(nextSession);
+      setLoading(false);
+    });
+    return () => subscription.unsubscribe();
+  }, []);
+
+  if (!supabase) return <p>Authentication is not configured. See the setup instructions.</p>;
+  if (loading) return <p>Loading...</p>;
+  if (!session) return <Authentication />;
+  return <Tasks key={session.user.id} userId={session.user.id} email={session.user.email} />;
+}
+
+function Tasks({ userId, email }: { userId: string; email?: string }) {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [filteredTasks, setFilteredTasks] = useState<Task[]>([]);
   const [currentView, setCurrentView] = useState<View>("list");
@@ -30,16 +53,19 @@ export default function Home() {
   >(null);
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
   const [filters, setFilters] = useState({ code: "", title: "", state: "" });
-  const [storageSize, setStorageSize] = useState("0 KB");
   const [taskToDelete, setTaskToDelete] = useState<Task | null>(null);
+  const [error, setError] = useState("");
+  const [loadingTasks, setLoadingTasks] = useState(true);
+  const [busy, setBusy] = useState(false);
 
-  // Load tasks on mount
   useEffect(() => {
-    const loadedTasks = loadTasks();
-    setTasks(loadedTasks);
-    setFilteredTasks(loadedTasks);
-    setStorageSize(getStorageSize());
-  }, []);
+    let active = true;
+    loadTasks(userId)
+      .then((loadedTasks) => { if (active) setTasks(loadedTasks); })
+      .catch(() => { if (active) setError("Could not load tasks. Please reload the page."); })
+      .finally(() => { if (active) setLoadingTasks(false); });
+    return () => { active = false; };
+  }, [userId]);
 
   // Apply filters and sorting whenever tasks, filters, or sort config changes
   useEffect(() => {
@@ -77,40 +103,52 @@ export default function Home() {
     setFilters({ code: "", title: "", state: "" });
   };
 
-  const handleCreateTask = (task: Task) => {
-    if (addTask(task)) {
-      const updatedTasks = loadTasks();
-      setTasks(updatedTasks);
+  const handleCreateTask = async (task: Task) => {
+    if (busy) return;
+    setBusy(true);
+    setError("");
+    try {
+      await addTask(userId, task);
+      setTasks((previous) => [...previous, task]);
       setCurrentView("list");
-      setStorageSize(getStorageSize());
-    } else {
-      alert("Task with this code already exists!");
+    } catch {
+      setError("Could not create task. The code may already exist; please try again.");
+    } finally {
+      setBusy(false);
     }
   };
 
-  const handleEditTask = (task: Task) => {
-    const oldTask = currentTask;
-    if (updateTask(oldTask!.code, task)) {
-      const updatedTasks = loadTasks();
-      setTasks(updatedTasks);
+  const handleEditTask = async (task: Task) => {
+    if (busy || !currentTask) return;
+    setBusy(true);
+    setError("");
+    try {
+      await updateTask(userId, currentTask.code, task);
+      setTasks((previous) => previous.map((item) => item.code === currentTask.code ? task : item));
       setCurrentView("list");
       setCurrentTask(null);
-      setStorageSize(getStorageSize());
-    } else {
-      alert("Failed to update task. Code may already exist.");
+    } catch {
+      setError("Could not update task. Please try again.");
+    } finally {
+      setBusy(false);
     }
   };
 
-  const handleDeleteTask = (task: Task) => {
-    if (deleteTask(task.code)) {
-      const updatedTasks = loadTasks();
-      setTasks(updatedTasks);
+  const handleDeleteTask = async (task: Task) => {
+    if (busy) return;
+    setBusy(true);
+    setError("");
+    try {
+      await deleteTask(userId, task.code);
+      setTasks((previous) => previous.filter((item) => item.code !== task.code));
       setCurrentView("list");
       setCurrentTask(null);
       setTaskToDelete(null);
-      setStorageSize(getStorageSize());
-    } else {
-      alert("Failed to delete task");
+    } catch {
+      setTaskToDelete(null);
+      setError("Could not delete task. Please try again.");
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -139,14 +177,20 @@ export default function Home() {
       <div className={styles.header}>
         <div className={styles.logo}>mb-backlog</div>
         <div className={styles.nav}>
-          <div className={styles.navItem}>Tasks</div>
+          <div className={styles.navItem}>{email}</div>
+          <button onClick={async () => {
+            const { error } = await supabase!.auth.signOut();
+            if (error) setError("Could not sign out. Please try again.");
+          }}>Sign out</button>
         </div>
       </div>
 
       {/* Main Content */}
       <div className={styles.main}>
+        {error && <p role="alert">{error}</p>}
+        {loadingTasks && <p>Loading tasks...</p>}
         {/* List View */}
-        {currentView === "list" && (
+        {!loadingTasks && currentView === "list" && (
           <>
             <div className={styles.section}>
               <div className={styles.sectionHeader}>
@@ -224,7 +268,7 @@ export default function Home() {
 
       {/* Footer */}
       <div className={styles.footer}>
-        Tasks: {tasks.length} | DB Size: {storageSize}
+        Tasks: {tasks.length}
       </div>
     </div>
   );

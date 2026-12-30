@@ -1,103 +1,61 @@
 import { Task } from "@/types/index";
+import { supabase } from "@/lib/supabase";
 
-const STORAGE_KEY = "mb-backlog-tasks";
+function client() {
+  if (!supabase) throw new Error("Supabase is not configured.");
+  return supabase;
+}
 
-// Initialize with sample data for demonstration
-const INITIAL_TASKS: Task[] = [
-  {
-    code: "TASK-001",
-    title: "Implement user authentication",
-    state: "In Progress",
-    description:
-      "Implement OAuth2 authentication with social login providers including Google, GitHub, and Microsoft accounts.",
-  },
-  {
-    code: "TASK-002",
-    title: "Create dashboard",
-    state: "To Do",
-  },
-  {
-    code: "TASK-003",
-    title: "Test API endpoints",
-    state: "Done",
-  },
-];
-
-export function loadTasks(): Task[] {
-  if (typeof window === "undefined") {
-    return [];
-  }
-
-  try {
-    const data = localStorage.getItem(STORAGE_KEY);
-    return data ? JSON.parse(data) : INITIAL_TASKS;
-  } catch (error) {
-    console.error("Failed to load tasks:", error);
-    return INITIAL_TASKS;
+export async function loadTasks(userId: string): Promise<Task[]> {
+  const tasks: Task[] = [];
+  const pageSize = 1000;
+  for (let offset = 0; ; offset += pageSize) {
+    const { data, error } = await client()
+      .from("tasks")
+      .select("code, title, state, description")
+      .eq("user_id", userId)
+      .order("code")
+      .range(offset, offset + pageSize - 1);
+    if (error) throw error;
+    tasks.push(...data.map((task) => ({
+      ...task,
+      description: task.description ?? undefined,
+    })) as Task[]);
+    if (data.length < pageSize) return tasks;
   }
 }
 
-export function saveTasks(tasks: Task[]): void {
-  if (typeof window === "undefined") {
-    return;
-  }
-
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-  } catch (error) {
-    console.error("Failed to save tasks:", error);
-  }
+export async function addTask(userId: string, task: Task): Promise<void> {
+  const { error } = await client().from("tasks").insert({
+    ...task,
+    user_id: userId,
+    description: task.description ?? null,
+  });
+  if (error) throw error;
 }
 
-export function addTask(task: Task): boolean {
-  const tasks = loadTasks();
-
-  // Check for duplicate code
-  if (tasks.some((t) => t.code === task.code)) {
-    return false;
-  }
-
-  tasks.push(task);
-  saveTasks(tasks);
-  return true;
+export async function updateTask(userId: string, code: string, task: Task): Promise<void> {
+  const { data, error } = await client()
+    .from("tasks")
+    .update({ ...task, description: task.description ?? null })
+    .eq("user_id", userId)
+    .eq("code", code)
+    .select("code")
+    .single();
+  if (error) throw error;
+  if (!data) throw new Error("Task not found.");
 }
 
-export function updateTask(code: string, updates: Partial<Task>): boolean {
-  const tasks = loadTasks();
-  const index = tasks.findIndex((t) => t.code === code);
-
-  if (index === -1) {
-    return false;
-  }
-
-  // Check for duplicate code if code is being changed
-  if (updates.code && updates.code !== code) {
-    if (tasks.some((t, i) => i !== index && t.code === updates.code)) {
-      return false;
-    }
-  }
-
-  tasks[index] = { ...tasks[index], ...updates };
-  saveTasks(tasks);
-  return true;
-}
-
-export function deleteTask(code: string): boolean {
-  const tasks = loadTasks();
-  const index = tasks.findIndex((t) => t.code === code);
-
-  if (index === -1) {
-    return false;
-  }
-
-  tasks.splice(index, 1);
-  saveTasks(tasks);
-  return true;
-}
-
-export function getTaskByCode(code: string): Task | undefined {
-  const tasks = loadTasks();
-  return tasks.find((t) => t.code === code);
+export async function deleteTask(userId: string, code: string): Promise<void> {
+  const { data, error } = await client()
+    .from("tasks")
+    .delete()
+    .eq("user_id", userId)
+    .eq("code", code)
+    .select("code")
+    .single();
+  if (error) throw error;
+  if (!data) throw new Error("Task not found.");
 }
 
 export function filterTasks(
@@ -147,22 +105,4 @@ export function sortTasks(
   });
 
   return sorted;
-}
-
-export function getStorageSize(): string {
-  if (typeof window === "undefined") {
-    return "0 KB";
-  }
-
-  try {
-    const data = localStorage.getItem(STORAGE_KEY);
-    if (!data) {
-      return "0 KB";
-    }
-    const bytes = new Blob([data]).size;
-    const kb = (bytes / 1024).toFixed(1);
-    return `${kb} KB`;
-  } catch (error) {
-    return "0 KB";
-  }
 }
