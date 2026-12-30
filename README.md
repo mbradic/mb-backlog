@@ -93,6 +93,16 @@ ZDENKA-THINK computer - Windows 10 Pro, IIS, default website
 
 REZA-ACER computer - Windows 11 Home, IIS, default website
 
+### Render
+
+1. In Render, create a **Blueprint** and connect this repository.
+2. Deploy the `mb-backlog` web service defined in `render.yaml`.
+3. Open the service URL after the deployment finishes.
+
+Tasks remain in the browser's localStorage, not on Render. They are not shared
+between browsers or devices and can be lost if browser storage is cleared.
+The hosted app does not provide authentication.
+
 ## Project Iteration
 
 | Step | Agent                         | Description                                                    |
